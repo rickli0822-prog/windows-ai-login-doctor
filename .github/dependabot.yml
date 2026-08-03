@@ -1,14 +1,8 @@
 version: 2
 updates:
-  - package-ecosystem: pip
-    directory: "/"
-    schedule:
-      interval: weekly
-      day: monday
-      time: "09:00"
-      timezone: Asia/Shanghai
-    open-pull-requests-limit: 5
-
+  # Runtime dependencies are intentionally empty. Keep repository-level
+  # Dependabot security updates enabled, but do not raise the minimum versions
+  # of optional development tools solely because a newer release exists.
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
