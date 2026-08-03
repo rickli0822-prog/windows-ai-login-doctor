@@ -28,7 +28,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "pillow>=10.0"]
+dev = ["pytest>=8.0", "pillow>=12.3.0"]
 
 [project.scripts]
 authkit = "authkit.cli:main"
