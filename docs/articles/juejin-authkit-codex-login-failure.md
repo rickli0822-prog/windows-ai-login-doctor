@@ -20,7 +20,7 @@
 
 AuthKit 就是为这个场景做的。
 
-GitHub：<https://github.com/rickli0822-prog/AuthKit>
+GitHub：<https://github.com/rickli0822-prog/windows-ai-login-doctor>
 
 ## AuthKit 解决什么问题
 
@@ -69,7 +69,7 @@ AuthKit 的设计原则是：
 
 Windows 用户可以直接下载安装包：
 
-<https://github.com/rickli0822-prog/AuthKit/releases/latest>
+<https://github.com/rickli0822-prog/windows-ai-login-doctor/releases/latest>
 
 开发者可以从源码运行：
 
@@ -186,10 +186,10 @@ AuthKit 不是万能修复器。
 
 项目地址：
 
-<https://github.com/rickli0822-prog/AuthKit>
+<https://github.com/rickli0822-prog/windows-ai-login-doctor>
 
 下载地址：
 
-<https://github.com/rickli0822-prog/AuthKit/releases/latest>
+<https://github.com/rickli0822-prog/windows-ai-login-doctor/releases/latest>
 
 欢迎提交真实、脱敏的失败样本。对 AuthKit 来说，这比泛泛的 feature request 更有价值。

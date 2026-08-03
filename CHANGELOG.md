@@ -1,48 +1,77 @@
 # Changelog
 
-本文件记录各版本的重要变更。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
+All notable AuthKit changes are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+### Added
+
+- Public roadmap, support policy, and security reporting policy.
+- Dependabot configuration for Python and GitHub Actions dependencies.
+- README evidence path based on a sanitized proxy-mismatch regression sample.
+
+### Changed
+
+- Repository positioning now targets Windows AI-client login, OAuth, and proxy
+  troubleshooting instead of competing for the generic `AuthKit` name.
+- Community links now route questions to Discussions and vulnerabilities to
+  private security advisories.
+
+## [0.4.0] - 2026-07-01
+
+### Added
+
+- Windows installer and portable release artifacts.
+- Installed-package release smoke covering the CLI, GUI, shortcut entry point,
+  runtime assets, support bundle, field samples, and repair drill.
+- Redacted support bundle export and validation.
+- Repair audit records, rollback preview, and supported rollback actions.
+- Windows proxy, DNS, Winsock, firewall, and client-level CA repair paths with
+  explicit safety metadata.
+- Full diagnosis coverage for Codex, Claude Code, and Gemini; partial evidence
+  coverage for Cursor and VS Code.
+
+### Security
+
+- Secret values are excluded from diagnosis output and support bundles.
+- System-changing repair actions require explicit user action and write audit
+  records.
 
 ## [0.3.0] - 2026-06-30
 
 ### Changed
 
-- 品牌更名为 **AuthKit（AuthKit）**
-- Python 包名 `ai_login_doctor` → `authkit`
-- CLI 命令 `authkit` / `authkit-gui`
-- 自定义应用图标（双径合一）与桌面快捷方式图标
+- Renamed the product and Python package to AuthKit.
+- Added the `authkit`, `authkit-gui`, and `authkit-shortcut` entry points.
+- Added application icons and Windows shortcut support.
 
 ## [0.2.0] - 2026-06-30
 
 ### Added
 
-- 登录状态检查层（读取 `~/.codex/auth.json`，不发起网络请求）
-- CLI 子命令 `login-status`
-- GUI：**检查登录**、**设备码登录**（Codex）
-- 回调端口占用进程名与冲突提示（如 wslrelay、Cursor）
-- 开源文档：`CONTRIBUTING.md`、`docs/`、GitHub Issue 模板与 CI
+- Read-only local login evidence checks.
+- `login-status` CLI command.
+- OAuth callback port conflict reporting.
+- Contribution guide, diagnosis documentation, Issue forms, and CI.
 
 ### Changed
 
-- 源码按职责拆分为 `core` / `checks` / `platform` / `repair` / `ui` 子包
-- GUI 打开后不再自动诊断，需手动点击「开始诊断」
-- 网络健康且已登录时，不再显示无关修复建议
-
-### Fixed
-
-- Windows 快捷方式双击闪退（`.cmd` CRLF、`pythonw` 启动）
-- GUI 子进程隐藏控制台黑窗
+- Split source responsibilities into `core`, `checks`, `platform`, `repair`,
+  and `ui` packages.
+- Made diagnosis an explicit user action instead of running automatically when
+  the GUI opens.
 
 ## [0.1.0] - 2026-06-30
 
 ### Added
 
-- 初始版本：代理/OAuth/回调端口五层诊断
-- CLI：`check`、`fix`、`sync`、`gui`
-- 图形界面与桌面快捷方式创建脚本
-- Case A–F 故障分类与自动修复项
+- Initial proxy, OAuth, and callback-port diagnosis.
+- CLI commands for checking, repairing, proxy synchronization, and GUI startup.
+- Initial Case A-F failure classification.
 
-[Unreleased]: https://github.com/YOUR_USERNAME/authkit/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/YOUR_USERNAME/authkit/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/YOUR_USERNAME/authkit/releases/tag/v0.1.0
+[Unreleased]: https://github.com/rickli0822-prog/windows-ai-login-doctor/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/rickli0822-prog/windows-ai-login-doctor/releases/tag/v0.4.0
+[0.3.0]: https://github.com/rickli0822-prog/windows-ai-login-doctor/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/rickli0822-prog/windows-ai-login-doctor/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/rickli0822-prog/windows-ai-login-doctor/releases/tag/v0.1.0

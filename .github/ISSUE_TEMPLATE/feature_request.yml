@@ -1,0 +1,64 @@
+name: Focused enhancement
+description: Propose an evidence-backed improvement to the supported diagnosis and repair workflow.
+title: "[Enhancement]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        AuthKit prioritizes reproducible Windows AI-client login failures. Use Discussions for broad ideas or questions.
+
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Workflow area
+      options:
+        - Login evidence
+        - Proxy or network path
+        - OAuth callback
+        - Repair and rollback
+        - Support bundle and privacy
+        - Windows packaging
+        - Desktop UI
+    validations:
+      required: true
+
+  - type: dropdown
+    id: client
+    attributes:
+      label: Target client
+      options:
+        - Codex
+        - Claude Code
+        - Gemini
+        - Cursor
+        - VS Code
+        - Multiple clients
+        - Not client-specific
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Reproducible problem
+      description: Describe the real field failure or workflow cost. Do not include secrets or customer-identifying data.
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected engineering outcome
+      description: Explain what evidence, decision, or safe action should improve.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I removed tokens, cookies, OAuth codes, proxy passwords, hostnames, and customer-identifying data.
+          required: true

@@ -1,11 +1,17 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Questions and field experience
+    url: https://github.com/rickli0822-prog/windows-ai-login-doctor/discussions
+    about: Ask workflow questions or share privacy-safe field experience without opening a bug.
+  - name: Private vulnerability report
+    url: https://github.com/rickli0822-prog/windows-ai-login-doctor/security/advisories/new
+    about: Report security vulnerabilities privately. Never put secrets in a public Issue.
   - name: Diagnosis cases
-    url: https://github.com/rickli0822-prog/AuthKit/blob/main/docs/diagnosis-cases.md
+    url: https://github.com/rickli0822-prog/windows-ai-login-doctor/blob/main/docs/diagnosis-cases.md
     about: Read the current diagnosis case map before filing broad troubleshooting questions.
   - name: Support bundle contract
-    url: https://github.com/rickli0822-prog/AuthKit/blob/main/docs/SUPPORT_BUNDLE.md
+    url: https://github.com/rickli0822-prog/windows-ai-login-doctor/blob/main/docs/SUPPORT_BUNDLE.md
     about: Learn what AuthKit support bundles include and how privacy redaction works.
   - name: Contributing guide
-    url: https://github.com/rickli0822-prog/AuthKit/blob/main/CONTRIBUTING.md
+    url: https://github.com/rickli0822-prog/windows-ai-login-doctor/blob/main/CONTRIBUTING.md
     about: Local setup, PR expectations, safety rules, and release checks.
