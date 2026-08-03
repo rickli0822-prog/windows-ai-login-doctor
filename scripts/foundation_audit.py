@@ -10,11 +10,15 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 REQUIRED_FILES = [
     "README.md",
+    "CODE_OF_CONDUCT.md",
     "ROADMAP.md",
     "SECURITY.md",
     "SUPPORT.md",
     ".github/dependabot.yml",
     ".github/ISSUE_TEMPLATE/feature_request.yml",
+    "docs/SCREENSHOT_EVIDENCE.md",
+    "docs/PACKAGE_DISTRIBUTION.md",
+    "docs/assets/authkit-codex-proxy-result-v1.png",
     "docs/FOUNDATION_READINESS.md",
     "docs/RELEASE_CHECKLIST.md",
     "docs/SUPPORT_BUNDLE.md",
@@ -24,6 +28,7 @@ REQUIRED_FILES = [
     "scripts/build_windows_installer.py",
     "scripts/field_repair_drill.py",
     "scripts/field_sample_regression.py",
+    "scripts/capture_readme_screenshot.py",
     "src/authkit/cli.py",
     "src/authkit/shortcut.py",
     "src/authkit/ui/app.py",
@@ -66,6 +71,9 @@ README_POSITIONING_TERMS = [
     "ROADMAP.md",
     "SECURITY.md",
     "SUPPORT.md",
+    "CODE_OF_CONDUCT.md",
+    "docs/SCREENSHOT_EVIDENCE.md",
+    "docs/PACKAGE_DISTRIBUTION.md",
 ]
 
 PUBLIC_TEXT_FILES = [
@@ -78,6 +86,9 @@ PUBLIC_TEXT_FILES = [
     ".github/ISSUE_TEMPLATE/config.yml",
     "docs/RELEASE_NOTES_v0.4.0.md",
     "docs/articles/juejin-authkit-codex-login-failure.md",
+    "docs/SCREENSHOT_EVIDENCE.md",
+    "docs/PACKAGE_DISTRIBUTION.md",
+    "scripts/README.md",
 ]
 
 STALE_PUBLIC_MARKERS = [

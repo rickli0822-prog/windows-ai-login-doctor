@@ -16,8 +16,8 @@ capability from planned work; roadmap items are not current product claims.
 - Admit more sanitized real-world failure samples after privacy validation.
 - Improve diagnosis confidence and explain ambiguous client states without
   claiming a successful login.
-- Add a result-focused desktop screenshot or short recording from a sanitized
-  reproducible case.
+- Keep the result-focused desktop screenshot reproducible from a sanitized
+  diagnosis report as the UI evolves.
 - Add signed Windows artifacts when a maintained code-signing identity is
   available; until then, do not label releases as signed.
 - Publish dependency update and vulnerability-reporting workflows.
@@ -26,6 +26,9 @@ capability from planned work; roadmap items are not current product claims.
 
 - Evaluate WinGet or Scoop distribution after release identity and upgrade
   behavior are stable.
+- Use the distinct distribution name and migration gate defined in
+  [`docs/PACKAGE_DISTRIBUTION.md`](docs/PACKAGE_DISTRIBUTION.md) before any PyPI
+  publication.
 - Add new client or repair coverage only when stable local evidence and a safe
   validation loop exist.
 - Evaluate a lightweight update channel without weakening explicit release

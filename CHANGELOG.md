@@ -10,6 +10,9 @@ All notable AuthKit changes are recorded here. The format follows
 - Public roadmap, support policy, and security reporting policy.
 - Dependabot configuration for Python and GitHub Actions dependencies.
 - README evidence path based on a sanitized proxy-mismatch regression sample.
+- Reproducible result-focused GUI screenshot generated from a sanitized report.
+- Project code of conduct with explicit privacy and evidence boundaries.
+- PyPI namespace collision warning and a guarded future distribution decision.
 
 ### Changed
 
