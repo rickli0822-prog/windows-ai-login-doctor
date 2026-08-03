@@ -12,6 +12,15 @@
 | `create-desktop-shortcut.ps1` | PowerShell 版快捷方式（指向 `.cmd`） |
 | `launch-gui.ps1` | 开发用：`pip install -e .` 后启动 GUI |
 | `check.ps1` | 开发用：安装并运行 `check` |
+| `capture_readme_screenshot.py` | 用脱敏 Case A 报告渲染真实 GUI 并生成 README 结果截图 |
+
+## 生成 README 结果截图
+
+脚本只使用确定性的脱敏数据，并在截图进程中禁用启动网络采集：
+
+```powershell
+python scripts\capture_readme_screenshot.py --force
+```
 
 ## 创建桌面快捷方式
 

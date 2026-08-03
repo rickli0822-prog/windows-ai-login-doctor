@@ -28,12 +28,10 @@ field handoff instead of showing only an empty dashboard:
 | Safety | Repair is explicit, audited, and rollback-supported. |
 | Regression proof | [`codex-proxy-mismatch.sample.json`](docs/field_samples/codex-proxy-mismatch.sample.json) is checked by CI. |
 
-<details>
-<summary>View the current desktop workbench</summary>
+![AuthKit Case A proxy mismatch result](docs/assets/authkit-codex-proxy-result-v1.png)
 
-![AuthKit desktop workbench](docs/assets/authkit-main-workbench-v2.png)
-
-</details>
+This image is rendered by the real Tkinter application from deterministic,
+sanitized data. See [screenshot evidence and reproduction steps](docs/SCREENSHOT_EVIDENCE.md).
 
 ## Download
 
@@ -48,6 +46,9 @@ Developers can install from source:
 python -m pip install -e ".[dev]"
 authkit gui
 ```
+
+AuthKit is not published under the PyPI name `authkit`; that name belongs to an
+unrelated project. See the [package distribution decision](docs/PACKAGE_DISTRIBUTION.md).
 
 ## When To Use It
 
@@ -172,6 +173,7 @@ case fixes, and new releases. Star it if you only want to bookmark the tool.
 
 - [Security policy](SECURITY.md) explains private vulnerability reporting and supported versions.
 - [Support policy](SUPPORT.md) defines the best-effort response target and what belongs in an Issue.
+- [Code of conduct](CODE_OF_CONDUCT.md) defines privacy-safe collaboration behavior.
 - Secret values are not collected or uploaded by default.
 - Release checks validate the installed wheel, GUI startup, redaction, repair audit, and rollback paths.
 
@@ -184,6 +186,8 @@ PyPI.
 - [Roadmap](ROADMAP.md)
 - [Support policy](SUPPORT.md)
 - [Security policy](SECURITY.md)
+- [Screenshot evidence](docs/SCREENSHOT_EVIDENCE.md)
+- [Package distribution decision](docs/PACKAGE_DISTRIBUTION.md)
 - [Support bundle contract](docs/SUPPORT_BUNDLE.md)
 - [Windows installer notes](docs/WINDOWS_INSTALLER.md)
 - [Foundation readiness](docs/FOUNDATION_READINESS.md)
