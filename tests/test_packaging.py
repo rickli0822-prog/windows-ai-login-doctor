@@ -106,6 +106,43 @@ def test_release_smoke_script_documents_installed_package_gate():
     assert "field_repair_drill.py" in checklist_text
     assert "field_sample_regression.py" in checklist_text
     assert "authkit-gui --smoke" in readiness_text
+    assert "ROADMAP.md" in foundation_text
+    assert "SECURITY.md" in foundation_text
+    assert "SUPPORT.md" in foundation_text
+    assert "STALE_PUBLIC_MARKERS" in foundation_text
+
+
+def test_open_source_governance_files_are_present():
+    root = Path(__file__).resolve().parents[1]
+
+    for relative in [
+        "ROADMAP.md",
+        "SECURITY.md",
+        "SUPPORT.md",
+        ".github/dependabot.yml",
+        ".github/ISSUE_TEMPLATE/feature_request.yml",
+    ]:
+        assert (root / relative).is_file(), relative
+
+
+def test_public_docs_do_not_reference_pre_rename_repository():
+    root = Path(__file__).resolve().parents[1]
+    public_files = [
+        root / "README.md",
+        root / "CHANGELOG.md",
+        root / "CONTRIBUTING.md",
+        root / "ROADMAP.md",
+        root / "SECURITY.md",
+        root / "SUPPORT.md",
+        root / ".github" / "ISSUE_TEMPLATE" / "config.yml",
+        root / "docs" / "RELEASE_NOTES_v0.4.0.md",
+        root / "docs" / "articles" / "juejin-authkit-codex-login-failure.md",
+    ]
+
+    for path in public_files:
+        text = path.read_text(encoding="utf-8")
+        assert "YOUR_USERNAME" not in text, path
+        assert "rickli0822-prog/AuthKit" not in text, path
 
 
 def test_field_sample_regression_fixture_is_valid():

@@ -26,8 +26,8 @@ Requirements:
 - PowerShell.
 
 ```powershell
-git clone https://github.com/rickli0822-prog/AuthKit.git
-cd AuthKit
+git clone https://github.com/rickli0822-prog/windows-ai-login-doctor.git
+cd windows-ai-login-doctor
 python -m pip install -e ".[dev]"
 python -m pytest -q
 ```

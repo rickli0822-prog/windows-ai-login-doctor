@@ -9,6 +9,12 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 REQUIRED_FILES = [
+    "README.md",
+    "ROADMAP.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    ".github/dependabot.yml",
+    ".github/ISSUE_TEMPLATE/feature_request.yml",
     "docs/FOUNDATION_READINESS.md",
     "docs/RELEASE_CHECKLIST.md",
     "docs/SUPPORT_BUNDLE.md",
@@ -51,6 +57,34 @@ FOUNDATION_DOC_TERMS = [
     "build_windows_installer.py",
 ]
 
+README_POSITIONING_TERMS = [
+    "Codex",
+    "Claude Code",
+    "Gemini",
+    "OAuth",
+    "proxy",
+    "ROADMAP.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+]
+
+PUBLIC_TEXT_FILES = [
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "ROADMAP.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    "docs/RELEASE_NOTES_v0.4.0.md",
+    "docs/articles/juejin-authkit-codex-login-failure.md",
+]
+
+STALE_PUBLIC_MARKERS = [
+    "YOUR_USERNAME",
+    "rickli0822-prog/AuthKit",
+]
+
 
 def main() -> int:
     failures: list[str] = []
@@ -74,6 +108,17 @@ def main() -> int:
         if term not in readiness:
             failures.append(f"FOUNDATION_READINESS.md missing term: {term}")
 
+    readme = _read("README.md", failures)
+    for term in README_POSITIONING_TERMS:
+        if term not in readme:
+            failures.append(f"README.md missing positioning term: {term}")
+
+    for relative in PUBLIC_TEXT_FILES:
+        text = _read(relative, failures)
+        for marker in STALE_PUBLIC_MARKERS:
+            if marker in text:
+                failures.append(f"{relative} contains stale public marker: {marker}")
+
     if failures:
         print("AuthKit foundation audit failed:")
         for failure in failures:
@@ -84,6 +129,7 @@ def main() -> int:
     print(f"- required_files: {len(REQUIRED_FILES)}")
     print(f"- field_samples: {len(samples)}")
     print(f"- release_smoke_hooks: {len(RELEASE_SMOKE_HOOKS)}")
+    print(f"- public_text_files: {len(PUBLIC_TEXT_FILES)}")
     return 0
 
 

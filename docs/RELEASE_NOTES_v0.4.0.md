@@ -8,8 +8,8 @@ Windows machine and you need local evidence instead of guesswork.
 
 ## Download
 
-- [AuthKit_Setup_0.4.0.exe](https://github.com/rickli0822-prog/AuthKit/releases/download/v0.4.0/AuthKit_Setup_0.4.0.exe) - recommended installer for field users.
-- [AuthKit-0.4.0-windows-portable.zip](https://github.com/rickli0822-prog/AuthKit/releases/download/v0.4.0/AuthKit-0.4.0-windows-portable.zip) - portable GUI and CLI build.
+- [AuthKit_Setup_0.4.0.exe](https://github.com/rickli0822-prog/windows-ai-login-doctor/releases/download/v0.4.0/AuthKit_Setup_0.4.0.exe) - recommended installer for field users.
+- [AuthKit-0.4.0-windows-portable.zip](https://github.com/rickli0822-prog/windows-ai-login-doctor/releases/download/v0.4.0/AuthKit-0.4.0-windows-portable.zip) - portable GUI and CLI build.
 
 ## What This Release Solves
 
@@ -54,7 +54,7 @@ This release was validated with:
 - Installed GUI smoke check
 - Support bundle sample generation and validation
 
-Latest CI: https://github.com/rickli0822-prog/AuthKit/actions
+Latest CI: https://github.com/rickli0822-prog/windows-ai-login-doctor/actions
 
 ## SHA256
 

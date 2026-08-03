@@ -17,6 +17,8 @@ these local utility contracts without mutating the user's real machine state.
 | Field sample regression | `scripts/field_sample_regression.py` validates sanitized samples under `docs/field_samples/` |
 | Installed wheel | `python scripts\release_smoke.py` builds and installs a wheel into a temporary venv |
 | Windows release packaging | `python scripts\build_windows_installer.py --check-only` verifies packaging tools without mutating user settings |
+| Open-source governance | `ROADMAP.md`, `SECURITY.md`, `SUPPORT.md`, Dependabot, and focused Issue forms are required repository files |
+| Public-link consistency | Foundation audit rejects placeholder or pre-rename repository URLs in public handoff documents |
 
 ## Required Gates
 

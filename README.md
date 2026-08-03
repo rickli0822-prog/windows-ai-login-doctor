@@ -1,6 +1,8 @@
-# AuthKit
+# AuthKit — Windows AI Client Login Doctor
 
-Diagnose and repair AI client login issues on Windows.
+Diagnose Codex, Claude Code, and Gemini CLI login, OAuth, proxy, and callback
+failures on Windows. AuthKit turns a vague "login failed" report into local
+evidence, an explicit repair plan, and an auditable rollback path.
 
 AuthKit is a local Windows tool for field engineers and power users who need to
 debug Codex, Claude Code, Gemini, Cursor, or VS Code AI login failures. It checks
@@ -8,18 +10,37 @@ login evidence, proxy mismatches, OAuth callback ports, endpoint reachability,
 network profile signals, and repair audit records without reading or uploading
 token values.
 
-[![CI](https://github.com/rickli0822-prog/AuthKit/actions/workflows/ci.yml/badge.svg)](https://github.com/rickli0822-prog/AuthKit/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/rickli0822-prog/AuthKit)](https://github.com/rickli0822-prog/AuthKit/releases/latest)
-[![License](https://img.shields.io/github/license/rickli0822-prog/AuthKit)](LICENSE)
+[![CI](https://github.com/rickli0822-prog/windows-ai-login-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/rickli0822-prog/windows-ai-login-doctor/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/rickli0822-prog/windows-ai-login-doctor)](https://github.com/rickli0822-prog/windows-ai-login-doctor/releases/latest)
+[![License](https://img.shields.io/github/license/rickli0822-prog/windows-ai-login-doctor)](LICENSE)
+[![Windows](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4)](docs/WINDOWS_INSTALLER.md)
+
+## A Verified Failure Path
+
+The repository includes a sanitized regression sample that proves the full
+field handoff instead of showing only an empty dashboard:
+
+| Stage | Evidence from the sample |
+| --- | --- |
+| Symptom | Browser access works, but Codex remains unable to use the expected login path. |
+| Root cause | The AI client is pinned to stale proxy port `9999`; the reachable Windows proxy uses port `7890`. |
+| Proposed action | `sync-system-proxy`, marked medium risk and not requiring Administrator privileges. |
+| Safety | Repair is explicit, audited, and rollback-supported. |
+| Regression proof | [`codex-proxy-mismatch.sample.json`](docs/field_samples/codex-proxy-mismatch.sample.json) is checked by CI. |
+
+<details>
+<summary>View the current desktop workbench</summary>
 
 ![AuthKit desktop workbench](docs/assets/authkit-main-workbench-v2.png)
+
+</details>
 
 ## Download
 
 For most Windows users, download the installer from the latest release:
 
-- [AuthKit_Setup_0.4.0.exe](https://github.com/rickli0822-prog/AuthKit/releases/download/v0.4.0/AuthKit_Setup_0.4.0.exe) - recommended for field users.
-- [AuthKit-0.4.0-windows-portable.zip](https://github.com/rickli0822-prog/AuthKit/releases/download/v0.4.0/AuthKit-0.4.0-windows-portable.zip) - portable GUI and CLI build.
+- [AuthKit_Setup_0.4.0.exe](https://github.com/rickli0822-prog/windows-ai-login-doctor/releases/download/v0.4.0/AuthKit_Setup_0.4.0.exe) - recommended for field users.
+- [AuthKit-0.4.0-windows-portable.zip](https://github.com/rickli0822-prog/windows-ai-login-doctor/releases/download/v0.4.0/AuthKit-0.4.0-windows-portable.zip) - portable GUI and CLI build.
 
 Developers can install from source:
 
@@ -134,8 +155,35 @@ Useful issue types:
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the field-sample-first contribution
 rules.
 
+## Project Status and Updates
+
+AuthKit is beta software maintained around real, privacy-safe Windows field
+failures. Planned work is separated from shipped capability:
+
+- [Roadmap](ROADMAP.md) — next evidence, trust, and distribution milestones.
+- [Changelog](CHANGELOG.md) — shipped and unreleased changes.
+- [Discussions](https://github.com/rickli0822-prog/windows-ai-login-doctor/discussions) — questions and field experience.
+- [Releases](https://github.com/rickli0822-prog/windows-ai-login-doctor/releases) — verified Windows artifacts.
+
+Watch the repository if you want notifications for roadmap discussions, field
+case fixes, and new releases. Star it if you only want to bookmark the tool.
+
+## Trust and Support
+
+- [Security policy](SECURITY.md) explains private vulnerability reporting and supported versions.
+- [Support policy](SUPPORT.md) defines the best-effort response target and what belongs in an Issue.
+- Secret values are not collected or uploaded by default.
+- Release checks validate the installed wheel, GUI startup, redaction, repair audit, and rollback paths.
+
+The AuthKit product in this repository is a Windows AI-client diagnostic tool.
+It is not affiliated with WorkOS AuthKit or the unrelated `AuthKit` package on
+PyPI.
+
 ## Documentation
 
+- [Roadmap](ROADMAP.md)
+- [Support policy](SUPPORT.md)
+- [Security policy](SECURITY.md)
 - [Support bundle contract](docs/SUPPORT_BUNDLE.md)
 - [Windows installer notes](docs/WINDOWS_INSTALLER.md)
 - [Foundation readiness](docs/FOUNDATION_READINESS.md)
