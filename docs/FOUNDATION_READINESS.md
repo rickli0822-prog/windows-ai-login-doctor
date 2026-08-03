@@ -19,6 +19,8 @@ these local utility contracts without mutating the user's real machine state.
 | Windows release packaging | `python scripts\build_windows_installer.py --check-only` verifies packaging tools without mutating user settings |
 | Open-source governance | `ROADMAP.md`, `SECURITY.md`, `SUPPORT.md`, Dependabot, and focused Issue forms are required repository files |
 | Public-link consistency | Foundation audit rejects placeholder or pre-rename repository URLs in public handoff documents |
+| Visual evidence | README screenshot is rendered from a sanitized report by `scripts/capture_readme_screenshot.py` |
+| Package identity | `docs/PACKAGE_DISTRIBUTION.md` prevents the unrelated PyPI `authkit` name from being presented as this project |
 
 ## Required Gates
 
