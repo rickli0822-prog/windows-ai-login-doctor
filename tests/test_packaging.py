@@ -119,8 +119,12 @@ def test_open_source_governance_files_are_present():
         "ROADMAP.md",
         "SECURITY.md",
         "SUPPORT.md",
+        "CODE_OF_CONDUCT.md",
         ".github/dependabot.yml",
         ".github/ISSUE_TEMPLATE/feature_request.yml",
+        "docs/SCREENSHOT_EVIDENCE.md",
+        "docs/PACKAGE_DISTRIBUTION.md",
+        "scripts/capture_readme_screenshot.py",
     ]:
         assert (root / relative).is_file(), relative
 
@@ -143,6 +147,31 @@ def test_public_docs_do_not_reference_pre_rename_repository():
         text = path.read_text(encoding="utf-8")
         assert "YOUR_USERNAME" not in text, path
         assert "rickli0822-prog/AuthKit" not in text, path
+
+
+def test_readme_screenshot_uses_sanitized_report_contract():
+    from scripts.capture_readme_screenshot import build_sanitized_report
+
+    report = build_sanitized_report()
+
+    assert report.case.value == "A"
+    assert report.client == "codex"
+    assert report.fixes[0].fix_id == "sync-system-proxy"
+    assert report.fixes[0].rollback_supported is True
+    assert report.fixes[0].admin_required is False
+    network = next(layer for layer in report.layers if layer.name == "network_profile")
+    assert network.details["key_facts"]["ip"] == "203.0.113.24"
+
+
+def test_pypi_distribution_decision_does_not_claim_conflicting_install():
+    root = Path(__file__).resolve().parents[1]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    decision = (root / "docs" / "PACKAGE_DISTRIBUTION.md").read_text(encoding="utf-8")
+
+    assert "not published under the PyPI name `authkit`" in readme
+    assert "pip install authkit" in decision
+    assert "does not install this Windows AI-client diagnostic tool" in decision
+    assert "authkit-ai-login-doctor" in decision
 
 
 def test_field_sample_regression_fixture_is_valid():
